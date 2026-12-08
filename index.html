@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>realme Watch S5 — Multi-Theme Design System</title>
+  <title>realme — Multi-Theme Marketing System</title>
   <link rel="stylesheet" href="./tokens.css" />
   <style>
     * { box-sizing: border-box; }
@@ -62,10 +62,10 @@
       transform: translateY(-1px);
     }
 
-    /* Сетка из 2 форматов: горизонтальный баннер + вертикальная карточка */
+    /* Сетка из 2 разных форматов */
     .showcase-grid {
       display: grid;
-      grid-template-columns: 1.65fr 1fr;
+      grid-template-columns: 1.55fr 1fr;
       gap: 24px;
       align-items: stretch;
     }
@@ -76,7 +76,7 @@
       }
     }
 
-    /* Общие стили поверхностей из токенов */
+    /* Поверхности из токенов */
     .surface {
       background: var(--card-surface-bg);
       border: var(--card-border-width, 1px) solid var(--card-border-color);
@@ -85,9 +85,9 @@
       overflow: hidden;
     }
 
-    /* 1. Горизонтальный баннер (стиль 2832x600) */
-    .banner-wide {
-      padding: 44px;
+    /* 1. Левый баннер: продуктовый (без скидки) */
+    .banner-product {
+      padding: 48px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -97,58 +97,71 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      max-width: 360px;
+      max-width: 340px;
+    }
+    .brand-tag {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+    .title-product {
+      font-size: 40px;
+      line-height: 1.06;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+    }
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 16px;
+      line-height: 1.45;
+      margin: 0 0 32px;
     }
 
-    /* 2. Вертикальная карточка (стиль 900x1200) */
-    .card-vertical {
-      padding: 36px 28px;
+    /* 2. Правый баннер: промо с крупной иерархией скидки */
+    .banner-promo {
+      padding: 40px 32px 28px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       justify-content: space-between;
     }
-
-    /* Крупный промо-бейдж */
-    .badge {
+    .promo-offer {
       display: inline-flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      background: var(--badge-promo-bg);
-      color: var(--badge-promo-text);
-      padding: 8px 18px;
-      border-radius: 10px;
-      font-size: 16px;
+      gap: 4px;
+      line-height: 0.95;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+    .promo-prefix {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      font-size: 20px;
       font-weight: 800;
-      letter-spacing: 0.03em;
-      margin-bottom: 18px;
+      line-height: 1;
+      margin-top: 6px;
     }
-
-    /* Типографика */
-    .title-lg {
-      font-size: 38px;
-      line-height: 1.08;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin: 0 0 12px;
+    .promo-value {
+      font-size: 68px;
     }
-    .title-md {
-      font-size: 28px;
-      line-height: 1.1;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin: 0 0 8px;
+    .promo-caption {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--badge-promo-bg);
+      margin: 0 0 22px;
     }
-    .subtitle {
-      color: var(--text-secondary);
-      font-size: 16px;
-      line-height: 1.45;
-      margin: 0 0 28px;
-    }
-    .card-vertical .subtitle {
-      font-size: 14px;
-      margin-bottom: 20px;
+    /* В светлой теме жёлтый текст плохо читается на белом, поэтому делаем его контрастным */
+    [data-theme="light"] .promo-caption {
+      color: var(--text-primary);
     }
 
     /* Компактная кнопка по ширине контента */
@@ -171,7 +184,6 @@
     .cta:hover { opacity: 0.9; }
     .cta:active { transform: scale(0.97); }
 
-    /* Графичный плейсхолдер часов */
     .watch-art {
       flex-shrink: 0;
       display: flex;
@@ -183,7 +195,7 @@
 <body>
   <div class="container">
     <div class="topbar">
-      <span class="sys-label">Multi-Theme Marketing System · Live Tokens</span>
+      <span class="sys-label">realme Marketing System · Live Tokens</span>
       <div class="theme-group">
         <button class="btn-theme" onclick="document.documentElement.dataset.theme='light'">Light</button>
         <button class="btn-theme" onclick="document.documentElement.dataset.theme='dark'">Dark</button>
@@ -192,16 +204,16 @@
     </div>
 
     <div class="showcase-grid">
-      <!-- Горизонтальный баннер -->
-      <div class="surface banner-wide">
+      <!-- 1. Горизонтальный продуктовый баннер (без скидки) -->
+      <div class="surface banner-product">
         <div class="banner-content">
-          <span class="badge">-20% OFF</span>
-          <h1 class="title-lg">realme Watch S5</h1>
+          <span class="brand-tag">realme</span>
+          <h1 class="title-product">realme Watch S5</h1>
           <p class="subtitle">Built for sport. Styled for every day.</p>
           <button class="cta">BUY NOW</button>
         </div>
         <div class="watch-art">
-          <svg width="170" height="210" viewBox="0 0 170 210" fill="none" xmlns="http://w3.org">
+          <svg width="175" height="215" viewBox="0 0 170 210" fill="none" xmlns="http://w3.org">
             <rect x="55" y="6" width="60" height="44" rx="12" fill="currentColor" fill-opacity="0.16"/>
             <rect x="55" y="160" width="60" height="44" rx="12" fill="currentColor" fill-opacity="0.16"/>
             <circle cx="85" cy="105" r="64" fill="#18181B" stroke="currentColor" stroke-opacity="0.25" stroke-width="4"/>
@@ -213,15 +225,18 @@
         </div>
       </div>
 
-      <!-- Вертикальная карточка -->
-      <div class="surface card-vertical">
+      <!-- 2. Вертикальный промо-баннер с крупной иерархией скидки -->
+      <div class="surface banner-promo">
         <div>
-          <h2 class="title-md">realme Watch S5</h2>
-          <p class="subtitle">Built for sport. Styled for every day.</p>
-          <span class="badge">-20% OFF</span>
+          <div class="promo-offer">
+            <span class="promo-prefix"><span>до</span><span>−</span></span>
+            <span class="promo-value">30%</span>
+          </div>
+          <p class="promo-caption">11.11 день шоппинга</p>
+          <button class="cta">КУПИТЬ</button>
         </div>
-        <div class="watch-art" style="margin-top: 8px;">
-          <svg width="130" height="160" viewBox="0 0 170 210" fill="none" xmlns="http://w3.org">
+        <div class="watch-art" style="margin-top: 20px;">
+          <svg width="125" height="150" viewBox="0 0 170 210" fill="none" xmlns="http://w3.org">
             <rect x="55" y="6" width="60" height="44" rx="12" fill="currentColor" fill-opacity="0.16"/>
             <rect x="55" y="160" width="60" height="44" rx="12" fill="currentColor" fill-opacity="0.16"/>
             <circle cx="85" cy="105" r="64" fill="#18181B" stroke="currentColor" stroke-opacity="0.25" stroke-width="4"/>
@@ -236,4 +251,5 @@
   </div>
 </body>
 </html>
+
 
