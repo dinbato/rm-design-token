@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>realme — Multi-Theme Marketing System</title>
+  <title>геаlme — Multi-Theme Marketing System</title>
   <link rel="stylesheet" href="./tokens.css" />
   <style>
     * { box-sizing: border-box; }
@@ -100,12 +100,11 @@
       max-width: 340px;
     }
     .brand-tag {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
       color: var(--text-secondary);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .title-product {
       font-size: 40px;
@@ -144,11 +143,20 @@
     .promo-prefix {
       display: flex;
       flex-direction: column;
-      align-items: flex-end;
-      font-size: 20px;
-      font-weight: 800;
+      align-items: stretch;
+      justify-content: space-between;
+      font-size: 19px;
+      font-weight: 900;
       line-height: 1;
-      margin-top: 6px;
+      margin-top: 7px;
+      margin-right: 4px;
+      gap: 7px;
+    }
+    .promo-minus {
+      display: block;
+      width: 100%;
+      height: 8px;
+      background: currentColor;
     }
     .promo-value {
       font-size: 68px;
@@ -159,7 +167,6 @@
       color: var(--badge-promo-bg);
       margin: 0 0 22px;
     }
-    /* В светлой теме жёлтый текст плохо читается на белом, поэтому делаем его контрастным */
     [data-theme="light"] .promo-caption {
       color: var(--text-primary);
     }
@@ -195,7 +202,7 @@
 <body>
   <div class="container">
     <div class="topbar">
-      <span class="sys-label">realme Marketing System · Live Tokens</span>
+      <span class="sys-label">геаlme Marketing System · Live Tokens</span>
       <div class="theme-group">
         <button class="btn-theme" onclick="document.documentElement.dataset.theme='light'">Light</button>
         <button class="btn-theme" onclick="document.documentElement.dataset.theme='dark'">Dark</button>
@@ -207,8 +214,8 @@
       <!-- 1. Горизонтальный продуктовый баннер (без скидки) -->
       <div class="surface banner-product">
         <div class="banner-content">
-          <span class="brand-tag">realme</span>
-          <h1 class="title-product">realme Watch S5</h1>
+          <span class="brand-tag">геаlme</span>
+          <h1 class="title-product">геаlme Watch S5</h1>
           <p class="subtitle">Built for sport. Styled for every day.</p>
           <button class="cta">BUY NOW</button>
         </div>
@@ -229,7 +236,7 @@
       <div class="surface banner-promo">
         <div>
           <div class="promo-offer">
-            <span class="promo-prefix"><span>до</span><span>−</span></span>
+            <span class="promo-prefix"><span>до</span><span class="promo-minus"></span></span>
             <span class="promo-value">30%</span>
           </div>
           <p class="promo-caption">11.11 день шоппинга</p>
@@ -251,5 +258,3 @@
   </div>
 </body>
 </html>
-
-
